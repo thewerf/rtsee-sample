@@ -1,0 +1,12 @@
+<div class="rtsee-sample-shell">
+  <p-toast />
+  <p-confirmpopup />
+  @if (rtSee) {
+    <rtsee-container [rtsee]="rtSee"
+                     [auth]="auth"
+                     [navigationConfig]="navConfig"
+    >
+      <router-outlet></router-outlet>
+    </rtsee-container>
+  }
+</div>

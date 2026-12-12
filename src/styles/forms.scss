@@ -1,0 +1,322 @@
+// RTSee Native Dark Glassmorphic Form System
+// Matches @rtsee/ngx presentation, story-details, messenger, and auth UI
+
+.rts-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.rts-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.rts-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rts-form-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+
+  .rts-label-hint {
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.38);
+    font-size: 0.72rem;
+  }
+}
+
+.rts-input-group {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+
+  .rts-input-icon {
+    position: absolute;
+    left: 0.95rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(191, 139, 255, 0.7);
+    font-size: 0.95rem;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .rts-input.with-icon {
+    padding-left: 2.65rem;
+  }
+
+  .rts-input-addon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.9rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    color: rgba(255, 255, 255, 0.75);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(191, 139, 255, 0.16);
+      color: #ffffff;
+      border-color: rgba(191, 139, 255, 0.35);
+    }
+  }
+
+  .rts-input.has-addon {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+.rts-input,
+.rts-textarea,
+.rts-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.95rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  color: #ffffff;
+  background: rgba(12, 12, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.32);
+  }
+
+  &:hover:not(:disabled):not([readonly]) {
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  &:focus {
+    border-color: rgba(191, 139, 255, 0.65);
+    background: rgba(16, 16, 26, 0.9);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.22);
+  }
+
+  &:disabled,
+  &[readonly] {
+    opacity: 0.75;
+    cursor: default;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  &.rts-input-mono {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+.rts-textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.rts-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.82);
+
+  input[type='checkbox'] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(12, 12, 18, 0.75);
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    margin: 0;
+
+    &::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      transform: scale(0);
+      transition: transform 0.15s ease-in-out;
+      box-shadow: inset 1em 1em #ffffff;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+
+    &:checked {
+      background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+      border-color: #a29bfe;
+
+      &::before {
+        transform: scale(1);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.3);
+    }
+  }
+}
+
+// RTSee Buttons
+.rts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+
+  i,
+  .material-icons {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  &:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.24);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &.rts-btn-sm {
+    padding: 0.42rem 0.82rem;
+    font-size: 0.78rem;
+    border-radius: 8px;
+  }
+
+  &.rts-btn-lg {
+    padding: 0.88rem 1.65rem;
+    font-size: 0.95rem;
+    border-radius: 12px;
+  }
+
+  &.rts-btn-block {
+    width: 100%;
+  }
+
+  &.rts-btn-primary {
+    background: linear-gradient(135deg, #6c5ce7 0%, #8e72ff 55%, #a29bfe 100%);
+    border-color: rgba(191, 139, 255, 0.45);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.32);
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, #7868ee 0%, #9b82ff 55%, #b1abff 100%);
+      border-color: rgba(191, 139, 255, 0.75);
+      box-shadow: 0 10px 26px rgba(108, 92, 231, 0.48);
+    }
+  }
+
+  &.rts-btn-secondary {
+    background: rgba(191, 139, 255, 0.12);
+    border-color: rgba(191, 139, 255, 0.32);
+    color: #dfd0ff;
+
+    &:hover:not(:disabled) {
+      background: rgba(191, 139, 255, 0.22);
+      border-color: rgba(191, 139, 255, 0.55);
+      color: #ffffff;
+    }
+  }
+
+  &.rts-btn-ghost {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.78);
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+  }
+
+  &.rts-btn-danger {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #fca5a5;
+
+    &:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.26);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.25);
+    }
+  }
+
+  &.rts-btn-success {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.38);
+    color: #6ee7b7;
+
+    &:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.26);
+      border-color: rgba(16, 185, 129, 0.6);
+      color: #ffffff;
+    }
+  }
+
+  &.rts-btn-icon {
+    padding: 0.55rem;
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 9px;
+  }
+}
+
+.rts-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}

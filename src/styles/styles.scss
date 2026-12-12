@@ -1,0 +1,28 @@
+/* You can add global styles to this file, and also import other style files */
+@import "@rtsee/ngx/dist/ngx/src/lib/theme/styles";
+@import "../../node_modules/@uppy/core/dist/style.css";
+@import "../../node_modules/@uppy/dashboard/dist/style.css";
+@import "swiper/css";
+@import "swiper/css/effect-cards";
+@import "primeicons/primeicons.css";
+@import "./fonts-and-icons";
+@import "./sizes-variables";
+
+@import "applications";
+@import "forms";
+@import "panels";
+
+.rtsee-story-slides {
+  .rtsee-story-slide-item {
+    background-color: yellow;
+    padding: 55%;
+  }
+}
+
+.rtsee-page-title {
+  margin: 0 0 $rtsee-sample-offset-xs 0;
+}
+
+body {
+  background-color: #0e0e10;
+}

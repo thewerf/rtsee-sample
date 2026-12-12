@@ -1,0 +1,320 @@
+<div class="sample-home">
+  <!-- HERO / INTRO -->
+  <section class="sample-hero">
+    <div class="sample-container">
+      <div class="sample-eyebrow">
+        <i class="pi pi-box"></i>
+        <span>RTSEE STARTER TEMPLATE &bull; RTSEE-SAMPLE</span>
+      </div>
+
+      <h1>Welcome to RTSee Sample</h1>
+      <p class="sample-lead">
+        This is a ready-to-extend Angular starter project pre-wired with the
+        <strong>&#64;rtsee</strong> SDK — real-time Messenger, Audio/Video Conferencing,
+        Authentication, and Live Events Tracking. Clone it, plug in your
+        <code>rtseeAppId</code>, and build your own real-time application on top of it.
+      </p>
+
+      <div class="sample-hero-actions">
+        <a [href]="tutorialUrl" target="_blank" rel="noopener noreferrer" class="sample-btn sample-btn-primary">
+          <i class="pi pi-book"></i>
+          <span>How To Create a Project Tutorial</span>
+        </a>
+        <a [href]="applicationsUrl" target="_blank" rel="noopener noreferrer" class="sample-btn sample-btn-secondary">
+          <i class="pi pi-external-link"></i>
+          <span>Open rtsee.io Applications</span>
+        </a>
+        <a [href]="docsUrl" target="_blank" rel="noopener noreferrer" class="sample-btn sample-btn-ghost">
+          <i class="pi pi-file"></i>
+          <span>Platform Documentation</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="sample-container sample-body">
+    <!-- PLACEHOLDER APP ID WARNING BANNER -->
+    @if (isPlaceholderAppId) {
+      <div class="sample-alert sample-alert-warn" role="alert">
+        <div class="sample-alert-icon">
+          <i class="pi pi-exclamation-triangle"></i>
+        </div>
+        <div class="sample-alert-content">
+          <h3>Action Required: Replace the default <code>rtseeAppId</code></h3>
+          <p>
+            Your environment is currently using the default placeholder
+            <code>{{ placeholderAppId }}</code>. To connect this app to your own RTSee workspace,
+            create an application on <strong>rtsee.io</strong>, copy its Application ID, and paste it
+            into <code>src/environments/environment.ts</code> and
+            <code>src/environments/environment.prod.ts</code>.
+          </p>
+          <div class="sample-alert-links">
+            <a [href]="tutorialUrl" target="_blank" rel="noopener noreferrer" class="sample-btn sample-btn-primary sample-btn-sm">
+              <span>Follow Step-by-Step Tutorial</span>
+              <i class="pi pi-arrow-right"></i>
+            </a>
+            <a [href]="applicationsUrl" target="_blank" rel="noopener noreferrer" class="sample-btn sample-btn-secondary sample-btn-sm">
+              <span>Create App on rtsee.io</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- LIVE CONNECTION STATUS CARD -->
+    <section class="sample-card">
+      <div class="sample-card-header">
+        <div>
+          <span class="sample-kicker">LIVE SOCKET CONNECTION</span>
+          <h2>Connection to rtsee-service</h2>
+        </div>
+        <span
+          class="sample-status-pill"
+          [ngClass]="{
+            'status-connected': socketStatus === 'connected' && !isPlaceholderAppId,
+            'status-warn': isPlaceholderAppId,
+            'status-connecting': socketStatus === 'connecting' && !isPlaceholderAppId,
+            'status-error': (socketStatus === 'error' || socketStatus === 'disconnected') && !isPlaceholderAppId
+          }"
+        >
+          <span class="status-dot"></span>
+          @if (isPlaceholderAppId) {
+            <span>Placeholder rtseeAppId</span>
+          } @else if (socketStatus === 'connected') {
+            <span>Connected</span>
+          } @else if (socketStatus === 'connecting') {
+            <span>Connecting&hellip;</span>
+          } @else if (socketStatus === 'error') {
+            <span>Connection Error</span>
+          } @else {
+            <span>Disconnected</span>
+          }
+        </span>
+      </div>
+
+      <p class="sample-card-desc">
+        On startup, <code>RTSeeService</code> instantiates <code>new RTSee(...)</code> and opens a
+        Socket.IO connection to <code>rtsee-service</code> passing your <code>rtseeAppId</code> in
+        the handshake query. By default, <code>rtsee-sample</code> connects to the hosted production
+        service at <code>https://api.rtsee.io</code>.
+      </p>
+
+      <div class="sample-kv-grid">
+        <div class="sample-kv">
+          <span class="kv-label">WebSocket / API Endpoint</span>
+          <code class="kv-value">{{ wsUrl }}</code>
+        </div>
+        <div class="sample-kv">
+          <span class="kv-label">Configured rtseeAppId</span>
+          <code class="kv-value" [class.kv-warn]="isPlaceholderAppId">{{ rtseeAppId }}</code>
+        </div>
+        <div class="sample-kv">
+          <span class="kv-label">Socket State</span>
+          <span class="kv-value">{{ socketStatus | titlecase }}</span>
+        </div>
+        <div class="sample-kv">
+          <span class="kv-label">Assigned Peer</span>
+          <span class="kv-value">
+            @if (connectedPeer) {
+              {{ connectedPeer.name }} (<code>{{ connectedPeer.clientId }}</code>)
+            } @else {
+              Waiting for peer handshake&hellip;
+            }
+          </span>
+        </div>
+      </div>
+
+      @if (socketError) {
+        <div class="sample-inline-error">
+          <i class="pi pi-times-circle"></i>
+          <span>{{ socketError }}</span>
+        </div>
+      }
+    </section>
+
+    <!-- WHAT IS RTSEEAPPID & HOW TO GET IT -->
+    <section class="sample-card">
+      <div class="sample-card-header">
+        <div>
+          <span class="sample-kicker">CONFIGURATION GUIDE</span>
+          <h2>What is <code>rtseeAppId</code> &amp; How to Get It</h2>
+        </div>
+      </div>
+
+      <p class="sample-card-desc">
+        <strong><code>rtseeAppId</code></strong> is the unique UUID assigned to your application in
+        <strong>rtsee-service</strong>. Every WebSocket connection, REST authentication call, chat
+        channel, WebRTC call room, live event, entity, tag, email template, and Stripe payment config
+        is scoped to this ID so your application stays completely isolated as its own SaaS tenant.
+      </p>
+
+      <ol class="sample-steps">
+        <li>
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Create an application in rtsee.io</h4>
+            <p>
+              Sign in at <a [href]="applicationsUrl" target="_blank" rel="noopener noreferrer">rtsee.io/applications</a>
+              and click <strong>Add New Application</strong>. Enter a name for your project and your
+              origin URL (for local development use <code>http://localhost:4200</code>), then click
+              <strong>Create Application</strong>.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Copy your Application ID (<code>rtseeAppId</code>)</h4>
+            <p>
+              On your new application's card in the Applications Console (or in the top header badge
+              inside <em>Manage Application</em>), copy the UUID displayed next to <code>ID:</code>.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Paste it into your sample environment files</h4>
+            <p>
+              Open <code>src/environments/environment.ts</code> and
+              <code>src/environments/environment.prod.ts</code> and replace
+              <code>{{ placeholderAppId }}</code> with your copied UUID.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Save and verify the live connection</h4>
+            <p>
+              Reload this page. Once your valid <code>rtseeAppId</code> is configured, the socket
+              status badge above turns green (<strong>Connected</strong>) and you can test Messenger,
+              Conferencing, Auth, and Live Events right away.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="sample-code-grid">
+        <div class="sample-code-box">
+          <div class="code-title">1. Environment Configuration</div>
+          <pre><code>{{ envSnippet }}</code></pre>
+        </div>
+        <div class="sample-code-box">
+          <div class="code-title">2. Socket &amp; SDK Initialization</div>
+          <pre><code>{{ socketInitSnippet }}</code></pre>
+        </div>
+      </div>
+
+      <div class="sample-card-footer">
+        <span>Need full instructions including cloning, renaming, and backend credentials?</span>
+        <a [href]="tutorialUrl" target="_blank" rel="noopener noreferrer" class="sample-link">
+          Read "How To Create a Project" on rtsee.io <i class="pi pi-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- INCLUDED MODULES & LIVE EVENT TESTER -->
+    <div class="sample-two-col">
+      <section class="sample-card">
+        <span class="sample-kicker">INCLUDED MODULES</span>
+        <h2>Explore Built-in Features</h2>
+        <p class="sample-card-desc">
+          These modules are already wired into this sample app so you can keep, customize, or remove
+          them as you build your product:
+        </p>
+
+        <div class="sample-feature-list">
+          <a routerLink="/messenger" class="sample-feature-item">
+            <i class="pi pi-comments"></i>
+            <div>
+              <strong>Messenger &amp; Conferencing</strong>
+              <span>1-on-1 &amp; group chats, AI agents, and WebRTC calls</span>
+            </div>
+            <i class="pi pi-chevron-right"></i>
+          </a>
+          <a routerLink="/dashboard" class="sample-feature-item">
+            <i class="pi pi-chart-line"></i>
+            <div>
+              <strong>Live Events Dashboard</strong>
+              <span>Real-time visitor sessions and custom UI events</span>
+            </div>
+            <i class="pi pi-chevron-right"></i>
+          </a>
+          <a routerLink="/profile" class="sample-feature-item">
+            <i class="pi pi-user"></i>
+            <div>
+              <strong>User Profile</strong>
+              <span>Account details, language preference, and session info</span>
+            </div>
+            <i class="pi pi-chevron-right"></i>
+          </a>
+          <a routerLink="/auth/sign-in" class="sample-feature-item">
+            <i class="pi pi-lock"></i>
+            <div>
+              <strong>Authentication</strong>
+              <span>Pre-built sign-in, sign-up, and password reset flows</span>
+            </div>
+            <i class="pi pi-chevron-right"></i>
+          </a>
+        </div>
+      </section>
+
+      <section class="sample-card">
+        <span class="sample-kicker">LIVE EVENTS PLAYGROUND</span>
+        <h2>Test Real-Time Event Tracking</h2>
+        <p class="sample-card-desc">
+          Click a button or type below to emit live events through
+          <code>rtSee.eventsCollector.send(...)</code>. Watch them appear immediately in the
+          <a routerLink="/dashboard" class="sample-link">Events Dashboard</a>.
+        </p>
+
+        @if (connectedPeer) {
+          <div class="sample-peer-bar">
+            @if (connectedPeer.imageUrl) {
+              <img [src]="connectedPeer.imageUrl" [alt]="connectedPeer.name" class="peer-avatar" />
+            } @else {
+              <div class="peer-avatar peer-avatar-fallback">
+                <i class="pi pi-user"></i>
+              </div>
+            }
+            <div>
+              <strong>{{ connectedPeer.name }}</strong>
+              <span>Connected peer &bull; {{ connectedPeer.isAnonymous ? 'Anonymous' : 'Authenticated' }}</span>
+            </div>
+          </div>
+        }
+
+        <div class="sample-playground-buttons">
+          <button type="button" class="play-btn play-blue" (click)="onButtonClicked('blue')">
+            Emit Blue Click
+          </button>
+          <button type="button" class="play-btn play-red" (click)="onButtonClicked('red')">
+            Emit Red Click
+          </button>
+          <button type="button" class="play-btn play-green" (click)="onButtonClicked('green')">
+            Emit Green Click
+          </button>
+        </div>
+
+        <div class="sample-playground-input">
+          <label for="sample-event-input">Debounced Input Event (<code>input-changed</code>)</label>
+          <input
+            id="sample-event-input"
+            type="text"
+            (keyup)="onKeyUp()"
+            [formControl]="textInput"
+            placeholder="Start typing to stream events..."
+          />
+        </div>
+
+        @if (lastEventMessage) {
+          <div class="sample-event-toast">
+            <i class="pi pi-bolt"></i>
+            <span>{{ lastEventMessage }}</span>
+          </div>
+        }
+      </section>
+    </div>
+  </div>
+</div>

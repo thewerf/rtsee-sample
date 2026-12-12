@@ -1,0 +1,699 @@
+<div class="rts-messenger-page">
+  <!-- ===================================================================== -->
+  <!-- 1. HERO / MAIN BANNER                                                 -->
+  <!-- ===================================================================== -->
+  <section id="messenger-banner" class="rts-section rts-banner-section">
+    <div class="rts-container rts-banner-inner">
+      <span class="rts-kicker">RTSEE MESSENGER &middot; HUMANS &amp; AI IN ONE WORKSPACE</span>
+      <h1 class="rts-banner-title">
+        Multiplayer Messaging, Video &amp; AI Collaboration for Your App
+      </h1>
+      <p class="rts-banner-subtitle">
+        Give your users a complete communication workspace where <strong>teammates</strong>, <strong>custom AI agents</strong>, and <strong>guided workflows</strong> work side by side inside the same familiar chat.
+      </p>
+      <p class="rts-banner-subtitle">
+        Integrate RTSee Messenger into <strong>any web or mobile app</strong> in <strong>just a few lines of code</strong> — delivering real-time group chats, voice &amp; video calls, <code>&#64;</code> agent prompts, and <code>#</code> workflows right out of the box.
+      </p>
+
+      <div class="rts-banner-actions">
+        <button
+          type="button"
+          class="rts-cta-btn rts-cta-btn-lg"
+          (click)="openDemoModal('Interested in RTSee Messenger for our app')"
+        >
+          Request A Demo
+        </button>
+        <button
+          type="button"
+          class="rts-wf-btn rts-wf-btn-lg"
+          [disabled]="testChatInProgress"
+          (click)="onTestChatNow()"
+        >
+          {{ testChatInProgress ? 'Opening Test Tab…' : 'Test Live Chat in New Tab' }}
+        </button>
+      </div>
+
+      <div class="rts-jump-nav" aria-label="Messenger capabilities">
+        <button type="button" class="rts-jump-pill" (click)="scrollToSection('messaging-video-section')">
+          1. Messaging &amp; Video
+        </button>
+        <button type="button" class="rts-jump-pill" (click)="scrollToSection('create-agents-section')">
+          2. Simple Agent Form
+        </button>
+        <button type="button" class="rts-jump-pill" (click)="scrollToSection('prompt-agents-section')">
+          3. Prompt via &#64;
+        </button>
+        <button type="button" class="rts-jump-pill" (click)="scrollToSection('trigger-workflows-section')">
+          4. Workflows via #
+        </button>
+        <button type="button" class="rts-jump-pill" (click)="scrollToSection('team-collaboration-section')">
+          5. Team Collaboration
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. CAPACITY 1 — MESSAGING & VIDEO CONFERENCING                        -->
+  <!-- ===================================================================== -->
+  <section id="messaging-video-section" class="rts-section">
+    <div class="rts-container rts-split-layout">
+      <div class="rts-split-copy">
+        <span class="rts-step-tag">01 &middot; CORE COMMUNICATION</span>
+        <h2 class="rts-section-title">Messaging &amp; Video Conferencing</h2>
+        <p class="rts-section-lead">
+          Everything users expect from a modern messenger — paired with instant voice and video rooms that keep conversations inside your product instead of scattered across external apps.
+        </p>
+        <ul class="rts-bullet-list">
+          <li>
+            <strong>Fast 1-on-1, group chats &amp; channels</strong> — Instant message delivery with live presence indicators, unread counters, seen receipts, rich media previews, and conversation search.
+          </li>
+          <li>
+            <strong>One-click audio &amp; video conferencing</strong> — Start crystal-clear voice and video calls directly from any chat header without extra links, downloads, or context switching.
+          </li>
+          <li>
+            <strong>Talk and chat at the same time</strong> — Your live call stays neatly docked above the conversation so everyone can keep sharing notes, images, and AI prompts while speaking.
+          </li>
+          <li>
+            <strong>Instant shareable invite links</strong> — Bring teammates, clients, or guests into a room in seconds with a simple invitation link and an in-app join prompt.
+          </li>
+        </ul>
+      </div>
+
+      <div class="rts-split-widget">
+        <div class="rts-ux-card">
+          <div class="rts-ux-card-header">
+            <div class="rts-ux-room-title">
+              <span class="rts-ux-live-dot"></span>
+              <strong>Product Launch Room</strong>
+              <span class="rts-ux-meta-pill">Live Call &middot; 04:18</span>
+            </div>
+            <span class="material-icons-outlined rts-ux-header-icon">videocam</span>
+          </div>
+
+          <div class="rts-ux-video-strip">
+            <div class="rts-ux-participant rts-ux-participant-speaking">
+              <div class="rts-ux-avatar rts-ux-avatar-emerald">AM</div>
+              <span class="rts-ux-participant-name">Alex</span>
+              <span class="material-icons-outlined rts-ux-mic-on">mic</span>
+            </div>
+            <div class="rts-ux-participant">
+              <div class="rts-ux-avatar rts-ux-avatar-sky">MK</div>
+              <span class="rts-ux-participant-name">Maya</span>
+              <span class="material-icons-outlined rts-ux-mic-on">mic</span>
+            </div>
+            <div class="rts-ux-participant">
+              <div class="rts-ux-avatar rts-ux-avatar-teal">JL</div>
+              <span class="rts-ux-participant-name">Jordan</span>
+              <span class="material-icons-outlined rts-ux-mic-muted">mic_off</span>
+            </div>
+          </div>
+
+          <div class="rts-ux-thread">
+            <div class="rts-ux-bubble">
+              <div class="rts-ux-bubble-top">
+                <strong>Maya</strong>
+                <span>10:41 AM</span>
+              </div>
+              <p>Shared the updated mockups — hopping on video so we can review together!</p>
+            </div>
+            <div class="rts-ux-bubble rts-ux-bubble-own">
+              <div class="rts-ux-bubble-top">
+                <strong>You</strong>
+                <span>10:42 AM &middot; Seen</span>
+              </div>
+              <p>Looks great! Sent the room invite link to Jordan so he can join right in.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. CAPACITY 2 — CREATE AGENTS VIA A SIMPLE FORM                       -->
+  <!-- ===================================================================== -->
+  <section id="create-agents-section" class="rts-section rts-section-alt">
+    <div class="rts-container rts-split-layout rts-split-layout-reverse">
+      <div class="rts-split-widget">
+        <div class="rts-ux-card">
+          <div class="rts-ux-card-header">
+            <div class="rts-ux-room-title">
+              <span class="material-icons-outlined rts-ux-accent-icon">smart_toy</span>
+              <strong>Add Agent to Chat</strong>
+            </div>
+            <span class="rts-ux-meta-pill">No-Code Setup</span>
+          </div>
+
+          <div class="rts-ux-form-preview">
+            <div class="rts-ux-agent-id-row">
+              <div class="rts-ux-agent-avatar-upload">
+                <span class="material-icons-outlined">auto_awesome</span>
+              </div>
+              <div class="rts-ux-fake-input-group">
+                <span class="rts-ux-fake-label">Agent Name</span>
+                <div class="rts-ux-fake-input">Creative Director</div>
+              </div>
+            </div>
+
+            <div class="rts-ux-fake-input-group">
+              <span class="rts-ux-fake-label">Choose Capability &amp; AI Model</span>
+              <div class="rts-ux-model-cards">
+                <div class="rts-ux-model-card rts-ux-model-card-active">
+                  <span class="material-icons-outlined">psychology</span>
+                  <div>
+                    <strong>Reasoning &amp; Copy</strong>
+                    <small>Cloud or Self-Hosted LLM</small>
+                  </div>
+                </div>
+                <div class="rts-ux-model-card">
+                  <span class="material-icons-outlined">image</span>
+                  <div>
+                    <strong>Visual Studio</strong>
+                    <small>Image Generation</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rts-ux-fake-input-group">
+              <span class="rts-ux-fake-label">Role &amp; Instructions</span>
+              <div class="rts-ux-fake-textarea">
+                Help the team brainstorm campaign concepts, polish copy, and suggest visual directions in a concise tone.
+              </div>
+            </div>
+
+            <div class="rts-ux-form-footer">
+              <span class="rts-ux-tools-tag">
+                <span class="material-icons-outlined">tune</span>
+                Tools &amp; permissions ready
+              </span>
+              <span class="rts-ux-fake-submit">Add Agent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rts-split-copy">
+        <span class="rts-step-tag">02 &middot; NO-CODE AGENT BUILDER</span>
+        <h2 class="rts-section-title">Create AI Agents via a Simple Form</h2>
+        <p class="rts-section-lead">
+          Spinning up a tailored AI assistant feels just like adding a new teammate to a group chat — guided, visual, and approachable for every user.
+        </p>
+        <ul class="rts-bullet-list">
+          <li>
+            <strong>Create right inside any chat</strong> — Open chat details, click <strong>Add Agent</strong>, and configure a dedicated AI participant without leaving the conversation.
+          </li>
+          <li>
+            <strong>Name, avatar &amp; plain-language instructions</strong> — Give your agent a clear persona, role summary, and everyday instructions so everyone in the room knows its specialty.
+          </li>
+          <li>
+            <strong>Visual model picker across providers</strong> — Select reasoning or image-generation models from AWS Bedrock, Google Cloud Vertex AI, other cloud vendors, or your own self-hosted open-source LLMs.
+          </li>
+          <li>
+            <strong>Attach tools &amp; refine anytime</strong> — Equip agents with app tools and edit their instructions, avatar, or underlying AI model whenever your team's needs change.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. CAPACITY 3 — PROMPT AGENTS VIA @                                   -->
+  <!-- ===================================================================== -->
+  <section id="prompt-agents-section" class="rts-section">
+    <div class="rts-container rts-split-layout">
+      <div class="rts-split-copy">
+        <span class="rts-step-tag">03 &middot; NATURAL AI MENTIONS</span>
+        <h2 class="rts-section-title">Prompt Agents Effortlessly with <code>&#64;</code></h2>
+        <p class="rts-section-lead">
+          AI agents participate in conversations alongside people. Whenever you need help, mention an agent with <code>&#64;</code> right inside the flow of discussion.
+        </p>
+        <ul class="rts-bullet-list">
+          <li>
+            <strong>Instant <code>&#64;</code> autocomplete popup</strong> — Type <code>&#64;</code> in the chat input to filter AI agents and human members in the room and pick who you want to address in one tap.
+          </li>
+          <li>
+            <strong>Live streaming with full room context</strong> — Agents understand the ongoing thread and stream responses live into the chat, with a one-click stop button whenever you want to steer direction.
+          </li>
+          <li>
+            <strong>Generate &amp; refine visuals inline</strong> — Mention creative agents to generate images right inside the chat, then preview, download, or iterate on them together.
+          </li>
+          <li>
+            <strong>Human-in-the-loop tool approvals</strong> — When an agent requests to run an action, users see a clear <strong>Allow / Deny</strong> prompt right above the composer so people always stay in charge.
+          </li>
+        </ul>
+      </div>
+
+      <div class="rts-split-widget">
+        <div class="rts-ux-card">
+          <div class="rts-ux-card-header">
+            <div class="rts-ux-room-title">
+              <span class="material-icons-outlined rts-ux-accent-icon">alternate_email</span>
+              <strong>In-Thread Agent Mention</strong>
+            </div>
+            <span class="rts-ux-meta-pill">Live Stream</span>
+          </div>
+
+          <div class="rts-ux-thread">
+            <div class="rts-ux-bubble rts-ux-bubble-own">
+              <div class="rts-ux-bubble-top">
+                <strong>You</strong>
+                <span>Just now</span>
+              </div>
+              <p>
+                <span class="rts-ux-mention-chip">&#64;Creative Director</span>
+                draft 3 punchy taglines based on Maya's notes above.
+              </p>
+            </div>
+
+            <div class="rts-ux-bubble rts-ux-bubble-agent">
+              <div class="rts-ux-bubble-top">
+                <span class="rts-ux-agent-title">
+                  <span class="material-icons-outlined">smart_toy</span>
+                  <strong>Creative Director</strong>
+                </span>
+                <span class="rts-ux-streaming-badge">Streaming…</span>
+              </div>
+              <p>Here are three options tailored to your launch audience:</p>
+              <ul class="rts-ux-mini-list">
+                <li>1. Build together at the speed of conversation.</li>
+                <li>2. Where every chat brings your team and AI into sync.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rts-ux-popup-preview">
+            <div class="rts-ux-popup-title">Mention in this chat</div>
+            <div class="rts-ux-popup-item rts-ux-popup-item-active">
+              <span class="material-icons-outlined">smart_toy</span>
+              <div>
+                <strong>&#64;Creative Director</strong>
+                <small>AI Agent &middot; Copy &amp; Strategy</small>
+              </div>
+            </div>
+            <div class="rts-ux-popup-item">
+              <span class="material-icons-outlined">smart_toy</span>
+              <div>
+                <strong>&#64;Story Illustrator</strong>
+                <small>AI Agent &middot; Image Generation</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="rts-ux-composer-bar">
+            <span><strong class="rts-ux-composer-trigger">&#64;Cre</strong>|</span>
+            <span class="material-icons-outlined rts-ux-send-icon">send</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. CAPACITY 4 — TRIGGER WORKFLOWS VIA #                               -->
+  <!-- ===================================================================== -->
+  <section id="trigger-workflows-section" class="rts-section rts-section-alt">
+    <div class="rts-container rts-split-layout rts-split-layout-reverse">
+      <div class="rts-split-widget">
+        <div class="rts-ux-card">
+          <div class="rts-ux-card-header">
+            <div class="rts-ux-room-title">
+              <span class="rts-ux-hash-badge">#</span>
+              <strong>Create A Story Workflow</strong>
+            </div>
+            <span class="rts-ux-meta-pill rts-ux-meta-pill-sky">Step 2 of 3 &middot; 66%</span>
+          </div>
+
+          <div class="rts-ux-wf-progress">
+            <div class="rts-ux-wf-progress-fill"></div>
+          </div>
+
+          <div class="rts-ux-wf-steps">
+            <span class="rts-ux-wf-step rts-ux-wf-step-done">1. Outline &check;</span>
+            <span class="rts-ux-wf-step rts-ux-wf-step-active">2. Customize Scene</span>
+            <span class="rts-ux-wf-step">3. Publish</span>
+          </div>
+
+          <div class="rts-ux-wf-body">
+            <div class="rts-ux-fake-input-group">
+              <span class="rts-ux-fake-label">Visual Style</span>
+              <div class="rts-ux-choice-pills">
+                <span class="rts-ux-choice-pill rts-ux-choice-pill-selected">Warm Watercolor</span>
+                <span class="rts-ux-choice-pill">Storybook Ink</span>
+                <span class="rts-ux-choice-pill">3D Cinema</span>
+              </div>
+            </div>
+            <div class="rts-ux-wf-actions">
+              <span class="rts-ux-wf-cancel">Cancel</span>
+              <span class="rts-ux-fake-submit">Continue to Step 3</span>
+            </div>
+          </div>
+
+          <div class="rts-ux-popup-preview rts-ux-popup-preview-compact">
+            <div class="rts-ux-popup-title">Type # to launch a workflow</div>
+            <div class="rts-ux-popup-item rts-ux-popup-item-active">
+              <span class="rts-ux-hash-inline">#</span>
+              <div>
+                <strong>Create A Story</strong>
+                <small>#create-story &middot; 3 interactive steps</small>
+              </div>
+            </div>
+            <div class="rts-ux-popup-item">
+              <span class="rts-ux-hash-inline">#</span>
+              <div>
+                <strong>Translate &amp; Localize</strong>
+                <small>#translate-story &middot; 2 interactive steps</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rts-split-copy">
+        <span class="rts-step-tag">04 &middot; INTERACTIVE AI PIPELINES</span>
+        <h2 class="rts-section-title">Trigger Multi-Step Workflows with <code>#</code></h2>
+        <p class="rts-section-lead">
+          Replace fragile, multi-paragraph prompts with structured, interactive workflow widgets that guide users smoothly from start to finish right inside the chat.
+        </p>
+        <ul class="rts-bullet-list">
+          <li>
+            <strong>Type <code>#</code> to discover &amp; launch</strong> — Enter <code>#</code> in the message box to open an autocomplete menu of available workflows with clear titles and step counts.
+          </li>
+          <li>
+            <strong>Rich step cards instead of plain text</strong> — Workflows appear directly in the message stream as interactive forms, visual selectors, and previews tailored to each stage.
+          </li>
+          <li>
+            <strong>Clear progress &amp; step navigation</strong> — Track status from <strong>Draft</strong> to <strong>In Progress</strong> to <strong>Completed</strong>, click back to inspect earlier steps, or cancel anytime.
+          </li>
+          <li>
+            <strong>Designed for everyday users</strong> — Even complex multi-stage AI tasks become self-explanatory, predictable, and effortless to complete.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. CAPACITY 5 — COLLABORATE ON AGENTS & WORKFLOWS AS A TEAM           -->
+  <!-- ===================================================================== -->
+  <section id="team-collaboration-section" class="rts-section">
+    <div class="rts-container rts-split-layout">
+      <div class="rts-split-copy">
+        <span class="rts-step-tag">05 &middot; MULTIPLAYER AI TEAMWORK</span>
+        <h2 class="rts-section-title">Collaborate on Agents &amp; Workflows as a Team</h2>
+        <p class="rts-section-lead">
+          Most AI tools isolate each person in a private chat window. RTSee Messenger turns AI into a shared team sport where everyone builds, edits, and decides together in real time.
+        </p>
+        <ul class="rts-bullet-list">
+          <li>
+            <strong>One shared room for teammates &amp; specialist agents</strong> — Bring product, design, and operations teammates into the same chat alongside multiple specialized AI agents so everyone sees the full picture.
+          </li>
+          <li>
+            <strong>Co-edit workflow steps together live</strong> — When anyone triggers a <code>#</code> workflow, its step form syncs live across the chat so teammates can fill in fields, tweak choices, and submit steps collectively.
+          </li>
+          <li>
+            <strong>Iterate on AI outputs without copy-pasting</strong> — One teammate can prompt an agent with <code>&#64;</code>, another can refine the result or approve a tool action, and everyone sees updates instantly.
+          </li>
+          <li>
+            <strong>Shared agent tuning &amp; role controls</strong> — Admins and moderators can add or fine-tune room agents on the fly, manage member roles, and invite external collaborators with a link.
+          </li>
+        </ul>
+      </div>
+
+      <div class="rts-split-widget">
+        <div class="rts-ux-card">
+          <div class="rts-ux-card-header">
+            <div class="rts-ux-room-title">
+              <span class="material-icons-outlined rts-ux-accent-icon">groups</span>
+              <strong>Shared Team Workspace</strong>
+            </div>
+            <div class="rts-ux-avatar-stack">
+              <span class="rts-ux-stack-chip rts-ux-avatar-emerald">AM</span>
+              <span class="rts-ux-stack-chip rts-ux-avatar-sky">MK</span>
+              <span class="rts-ux-stack-chip rts-ux-avatar-bot" title="AI Agent">
+                <span class="material-icons-outlined">smart_toy</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="rts-ux-collab-card">
+            <div class="rts-ux-collab-top">
+              <strong>#launch-brief &middot; Collective Step Form</strong>
+              <span class="rts-ux-collab-sync">Synced Live</span>
+            </div>
+
+            <div class="rts-ux-collab-field">
+              <div class="rts-ux-collab-field-head">
+                <span>Target Audience</span>
+                <span class="rts-ux-editor-pill rts-ux-editor-sky">Maya updated &middot; live</span>
+              </div>
+              <div class="rts-ux-fake-input">Product &amp; growth teams shipping web and mobile apps</div>
+            </div>
+
+            <div class="rts-ux-collab-field">
+              <div class="rts-ux-collab-field-head">
+                <span>Tone &amp; Angle</span>
+                <span class="rts-ux-editor-pill rts-ux-editor-emerald">Alex editing…</span>
+              </div>
+              <div class="rts-ux-fake-input">Clear, UX-focused, zero jargon</div>
+            </div>
+
+            <div class="rts-ux-collab-footer">
+              <span>Visible to all 4 members &amp; 2 AI agents</span>
+              <span class="rts-ux-fake-submit">Run Step Together</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. FEW LINES OF CODE — WEB & MOBILE INTEGRATION                       -->
+  <!-- ===================================================================== -->
+  <section id="easy-integration-section" class="rts-section rts-section-alt">
+    <div class="rts-container">
+      <div class="rts-integration-header">
+        <span class="rts-kicker">PLUG &amp; PLAY PRODUCT EXPERIENCE</span>
+        <h2 class="rts-section-title">
+          Add It to Any Web or Mobile App in Just a Few Lines of Code
+        </h2>
+        <p class="rts-section-lead">
+          Skip months of building chat infrastructure, video calling, autocomplete menus, streaming states, and multiplayer workflow sync. Drop RTSee Messenger straight into your existing interface and give users a polished experience on day one.
+        </p>
+      </div>
+
+      <div class="rts-integration-grid">
+        <div class="rts-integration-card">
+          <div class="rts-integration-icon">
+            <span class="material-icons-outlined">devices</span>
+          </div>
+          <h3>Works Across Web &amp; Mobile</h3>
+          <p>
+            Embed Messenger as a collapsible side panel, an inline framed workspace, or a full-screen mobile view that feels right at home on every screen size.
+          </p>
+        </div>
+
+        <div class="rts-integration-card">
+          <div class="rts-integration-icon">
+            <span class="material-icons-outlined">bolt</span>
+          </div>
+          <h3>Live in Minutes, Not Months</h3>
+          <p>
+            A few lines of code connect your users to group messaging, conferencing, custom AI agents, and interactive workflows — without maintaining complex real-time plumbing.
+          </p>
+        </div>
+
+        <div class="rts-integration-card">
+          <div class="rts-integration-icon">
+            <span class="material-icons-outlined">auto_awesome</span>
+          </div>
+          <h3>Tailored to Your Brand &amp; AI</h3>
+          <p>
+            Match your product's theme, plug in your own custom interactive widgets, and switch freely between any cloud AI vendor or self-hosted open-source LLMs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. BOOK A DEMO SECTION                                                -->
+  <!-- ===================================================================== -->
+  <section id="book-demo-section" class="rts-section rts-demo-section">
+    <div class="rts-container">
+      <div class="rts-demo-card">
+        <div class="rts-demo-copy">
+          <h2 class="rts-section-title">Book A Demo</h2>
+          <p>
+            Want to see RTSee Messenger inside your web or mobile app? Leave your email address or phone number and our team will set up a live walkthrough tailored to your product.
+          </p>
+        </div>
+
+        <div class="rts-demo-form-wrap">
+          @if (demoSuccessMessage) {
+            <div class="rts-notice rts-notice-success">
+              <strong>{{ demoSuccessMessage }}</strong>
+              @if (demoRequestId) {
+                <span>Request ID: <code>{{ demoRequestId }}</code></span>
+              }
+            </div>
+          }
+
+          @if (demoError) {
+            <div class="rts-notice rts-notice-error">
+              <span>{{ demoError }}</span>
+            </div>
+          }
+
+          <form class="rts-demo-form" (ngSubmit)="submitDemoRequest()">
+            <div class="rts-form-grid">
+              <div class="rts-field">
+                <label>Email Address</label>
+                <input
+                  type="email"
+                  name="inlineEmail"
+                  placeholder="you@company.com"
+                  [(ngModel)]="demoForm.email"
+                />
+              </div>
+              <div class="rts-field">
+                <label>Phone Number</label>
+                <input
+                  type="tel"
+                  name="inlinePhone"
+                  placeholder="+1 (555) 234-5678"
+                  [(ngModel)]="demoForm.phone"
+                />
+              </div>
+            </div>
+
+            <div class="rts-form-grid">
+              <div class="rts-field">
+                <label>Your Name (Optional)</label>
+                <input
+                  type="text"
+                  name="inlineName"
+                  placeholder="Alex Mercer"
+                  [(ngModel)]="demoForm.name"
+                />
+              </div>
+              <div class="rts-field">
+                <label>Message (Optional)</label>
+                <input
+                  type="text"
+                  name="inlineMessage"
+                  placeholder="Tell us about your application"
+                  [(ngModel)]="demoForm.message"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="rts-cta-btn rts-cta-btn-lg"
+              [disabled]="demoSubmitting"
+            >
+              {{ demoSubmitting ? 'Submitting...' : 'Book A Demo' }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- REQUEST / BOOK A DEMO MODAL                                           -->
+  <!-- ===================================================================== -->
+  @if (isDemoModalOpen) {
+    <div class="rts-modal-backdrop" (click)="closeDemoModal()">
+      <div class="rts-modal-dialog" (click)="$event.stopPropagation()">
+        <div class="rts-modal-header">
+          <div>
+            <h3>Request A Demo</h3>
+            <p>Leave your email address or phone number and we will get in touch.</p>
+          </div>
+          <button type="button" class="rts-modal-close" (click)="closeDemoModal()">
+            &times;
+          </button>
+        </div>
+
+        @if (demoSuccessMessage) {
+          <div class="rts-notice rts-notice-success">
+            <strong>{{ demoSuccessMessage }}</strong>
+          </div>
+        }
+
+        @if (demoError) {
+          <div class="rts-notice rts-notice-error">
+            <span>{{ demoError }}</span>
+          </div>
+        }
+
+        <form class="rts-demo-form" (ngSubmit)="submitDemoRequest()">
+          <div class="rts-form-grid">
+            <div class="rts-field">
+              <label>Email Address</label>
+              <input
+                type="email"
+                name="modalEmail"
+                placeholder="you@company.com"
+                [(ngModel)]="demoForm.email"
+              />
+            </div>
+            <div class="rts-field">
+              <label>Phone Number</label>
+              <input
+                type="tel"
+                name="modalPhone"
+                placeholder="+1 (555) 234-5678"
+                [(ngModel)]="demoForm.phone"
+              />
+            </div>
+          </div>
+
+          <div class="rts-form-grid">
+            <div class="rts-field">
+              <label>Your Name (Optional)</label>
+              <input
+                type="text"
+                name="modalName"
+                placeholder="Your name"
+                [(ngModel)]="demoForm.name"
+              />
+            </div>
+            <div class="rts-field">
+              <label>Company (Optional)</label>
+              <input
+                type="text"
+                name="modalCompany"
+                placeholder="Company or project"
+                [(ngModel)]="demoForm.company"
+              />
+            </div>
+          </div>
+
+          <div class="rts-field">
+            <label>Notes (Optional)</label>
+            <textarea
+              name="modalMessage"
+              rows="3"
+              placeholder="What are you building?"
+              [(ngModel)]="demoForm.message"
+            ></textarea>
+          </div>
+
+          <div class="rts-modal-actions">
+            <button type="button" class="rts-wf-btn" (click)="closeDemoModal()">
+              Cancel
+            </button>
+            <button type="submit" class="rts-cta-btn" [disabled]="demoSubmitting">
+              {{ demoSubmitting ? 'Sending...' : 'Submit' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>
